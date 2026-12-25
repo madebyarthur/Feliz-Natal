@@ -1,0 +1,141 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset=utf8>
+  <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <style>
+    :root {
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font: 14px -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fff;
+      color: #000
+    }
+
+    img {
+      max-width: 100%
+    }
+
+    [hidden]:not([hidden=until-found i]) {
+      display: none !important
+    }
+  </style>
+</head>
+
+<body>
+  <title>Cartão de Feliz Natal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito+Sans:wght@400;600;800&family=Playfair+Display:wght@700;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="lights" id="lights" aria-hidden="true"></div>
+
+  <button class="music" id="music" type="button" aria-pressed="false">
+    <span aria-hidden="true">🎵</span> <span id="musicLabel">Ativar música</span>
+  </button>
+
+  <main>
+    <section class="hero">
+      <div class="moon" aria-hidden="true"></div>
+      <h1>FELIZ NATAL! <span class="emoji">🎄✨</span></h1>
+      <p class="lead">Que a magia do Natal ilumine seu coração, renove suas esperanças e encha sua vida de amor, paz e
+        felicidade!</p>
+      <button class="cta" id="surprise" type="button">Clique para receber sua surpresa 🎁</button>
+
+      <div class="scene">
+        <svg id="tree" viewBox="0 0 400 440" role="img"
+          aria-label="Árvore de Natal iluminada com estrela, enfeites e presentes">
+          <rect x="182" y="360" width="36" height="50" rx="4" fill="#5b371f" />
+          <g fill="url(#pine)">
+            <path d="M200 190 L345 375 Q272 355 200 382 Q128 355 55 375 Z" />
+            <path d="M200 120 L315 285 Q255 268 200 292 Q145 268 85 285 Z" />
+            <path d="M200 55 L280 195 Q238 182 200 202 Q162 182 120 195 Z" />
+          </g>
+          <g fill="none" stroke="#f4cf6a" stroke-width="3" stroke-linecap="round" opacity=".85">
+            <path d="M150 170 Q200 200 252 160" />
+            <path d="M118 255 Q205 290 285 232" />
+            <path d="M90 345 Q200 385 318 325" />
+          </g>
+          <g id="ornaments"></g>
+          <path class="topstar" d="M200 14 L212 43 L243 45 L219 65 L227 96 L200 79 L173 96 L181 65 L157 45 L188 43 Z"
+            fill="#ffd86b" />
+          <defs>
+            <linearGradient id="pine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2f9b63" />
+              <stop offset="1" stop-color="#0d5434" />
+            </linearGradient>
+          </defs>
+          <g class="gift g1">
+            <rect x="52" y="368" width="70" height="54" rx="4" fill="#c8202f" />
+            <rect x="80" y="368" width="14" height="54" fill="#f4cf6a" />
+            <rect x="46" y="356" width="82" height="16" rx="4" fill="#e23a47" />
+            <path d="M87 356 C60 330 60 362 87 356 C114 330 114 362 87 356Z" fill="#f4cf6a" />
+          </g>
+          <g class="gift g2">
+            <rect x="274" y="376" width="80" height="46" rx="4" fill="#f7f3ea" />
+            <rect x="307" y="376" width="14" height="46" fill="#c8202f" />
+            <rect x="268" y="364" width="92" height="16" rx="4" fill="#fff" />
+            <path d="M314 364 C287 338 287 370 314 364 C341 338 341 370 314 364Z" fill="#c8202f" />
+          </g>
+          <g class="gift g3">
+            <rect x="132" y="394" width="46" height="34" rx="3" fill="#1f7a4d" />
+            <rect x="150" y="394" width="10" height="34" fill="#f4cf6a" />
+            <rect x="128" y="386" width="54" height="11" rx="3" fill="#2a9862" />
+          </g>
+        </svg>
+        <svg class="snowfield" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+          <path class="hill-back" d="M0 120 Q260 20 560 105 T1100 90 T1440 70 V220 H0Z" />
+          <g class="pines">
+            <path
+              d="M80 140 l30-75 30 75z M125 145 l22-55 22 55z M1270 135 l32-85 32 85z M1325 138 l24-60 24 60z M1210 140 l18-44 18 44z" />
+          </g>
+          <path class="hill-front" d="M0 165 Q360 105 720 160 T1440 135 V220 H0Z" />
+        </svg>
+      </div>
+    </section>
+
+    <section class="special reveal">
+      <div class="card">
+        <p class="ornament" aria-hidden="true">✦ ❄ ✦</p>
+        <h2>Uma mensagem especial para você</h2>
+        <p>Neste Natal, desejo que nunca faltem motivos para sorrir, pessoas especiais ao seu lado e sonhos para
+          realizar. Que cada momento seja repleto de alegria e amor!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Feito por Arthur de Araújo Lima. Feliz Natal ❤️</footer>
+
+  <dialog id="giftDialog" aria-labelledby="giftTitle">
+    <button class="close" id="close" type="button" aria-label="Fechar">✕</button>
+    <div class="box" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="lid"><i></i></div>
+      <div class="base"></div>
+    </div>
+    <div class="secret">
+      <h3 id="giftTitle">Seu presente chegou!</h3>
+      <p>O melhor presente não cabe em caixa nenhuma: é ter por perto quem faz a vida valer a pena. Que hoje você abrace
+        forte, ria alto e se sinta muito amado. E que 2027 venha com saúde, coragem e boas surpresas. ⭐</p>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
